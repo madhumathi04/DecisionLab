@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DecisionLab - Decision Intelligence Platform</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo-container">
+            <div class="logo">DecisionLab</div>
+            <div class="subtitle">Decision Intelligence Platform for Analyzing Outcome Patterns Across Different
+                Decision Types</div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- What This Platform Does -->
+        <div class="info-box">
+            <h3>What this platform does:</h3>
+            <p>This platform analyzes different decision types and evaluates their effectiveness based on outcome
+                scores.</p>
+            <ul>
+                <li>Identifies which decision categories perform best</li>
+                <li>Identifies which decisions produce poor outcomes</li>
+                <li>Reveals patterns in decision effectiveness</li>
+            </ul>
+        </div>
+
+        <!-- Decision Intelligence Summary -->
+        <div class="card summary-card">
+            <h2>Decision Intelligence Summary</h2>
+            <div id="intelligence-summary-content">
+                <!-- Populated by JS -->
+            </div>
+            <div class="summary-recommendation" id="summary-rec">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+
+        <!-- Decision Simulator (NEW) -->
+        <div class="card simulator-card">
+            <div class="simulator-header">
+                <h2>Decision Simulator</h2>
+                <p>Simulate a new decision and predict its outcome based on historical patterns.</p>
+            </div>
+            <div class="simulator-content">
+                <div class="simulator-form">
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="sim-category">
+                            <option value="Health">Health</option>
+                            <option value="Finance">Finance</option>
+                            <option value="Career">Career</option>
+                            <option value="Productivity">Productivity</option>
+                            <option value="Social">Social</option>
+                            <option value="Learning">Learning</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Risk Level</label>
+                        <select id="sim-risk">
+                            <option value="Low">Low</option>
+                            <option value="Medium">Medium</option>
+                            <option value="High">High</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Effort Level (1-10)</label>
+                        <div class="slider-container">
+                            <input type="range" id="sim-effort" min="1" max="10" value="5">
+                            <span id="effort-val">5</span>
+                        </div>
+                    </div>
+                    <button id="predict-btn" class="btn-primary">Predict Outcome</button>
+                </div>
+                <div id="prediction-result" class="prediction-result" style="display: none;">
+                    <h3>Predicted Outcome Score: <span id="pred-score">-</span></h3>
+                    <p class="pred-perf">Expected Performance: <strong id="pred-perf">-</strong></p>
+                    <p class="pred-explain" id="pred-explain">-</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Key Insights & Recommendations -->
+        <div class="insights-grid">
+            <div class="card">
+                <h3>Key Insights</h3>
+                <ul id="key-insights-list" class="styled-list">
+                    <!-- Populated by JS -->
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Decision Recommendations</h3>
+                <ul id="recommendations-list" class="styled-list">
+                    <!-- Populated by JS -->
+                </ul>
+            </div>
+        </div>
+
+        <!-- Decision Performance Overview (Renamed) -->
+        <h3 class="section-title">Decision Performance Overview</h3>
+        <div class="metrics-grid">
+            <div class="card metric-card">
+                <h3>Total Decisions</h3>
+                <p id="total-decisions">-</p>
+            </div>
+            <div class="card metric-card">
+                <h3>Avg Outcome Score</h3>
+                <p id="avg-score">-</p>
+            </div>
+            <div class="card metric-card">
+                <h3>Best Category</h3>
+                <p id="best-category">-</p>
+            </div>
+            <div class="card metric-card">
+                <h3>Worst Category</h3>
+                <p id="worst-category">-</p>
+            </div>
+        </div>
+
+        <!-- Scorecard & Charts -->
+        <div class="charts-grid-layout">
+            <!-- Scorecard Table (NEW) -->
+            <div class="card scorecard-card">
+                <h3>Decision Effectiveness Scorecard</h3>
+                <table class="scorecard-table">
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Avg Score</th>
+                            <th>Effectiveness</th>
+                        </tr>
+                    </thead>
+                    <tbody id="scorecard-body">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Charts -->
+            <div class="card chart-card">
+                <h3>Category Performance</h3>
+                <canvas id="categoryChart"></canvas>
+            </div>
+            <div class="card chart-card">
+                <h3>Decision Distribution</h3>
+                <canvas id="distributionChart"></canvas>
+            </div>
+            <div class="card chart-card full-width">
+                <h3>Outcome Trends (Last 20)</h3>
+                <canvas id="trendChart"></canvas>
+            </div>
+        </div>
+
+        <!-- AI Chat Interface (Enhanced) -->
+        <div class="card insights-card">
+            <div class="insights-top-bar">
+                <div>
+                    <h3>Ask DecisionLab AI</h3>
+                    <p class="context-sub">Analyze patterns or ask specific questions about the data.</p>
+                </div>
+                <div class="confidence-badge">
+                    Analysis Confidence: <strong>High</strong>
+                </div>
+            </div>
+
+            <div class="chat-interface">
+                <div class="chat-input-area">
+                    <input type="text" id="ai-question"
+                        placeholder="Ask a question (e.g., 'Which category performs best under high risk?')">
+                    <button id="ask-btn" class="btn-primary">Ask</button>
+                </div>
+                <!-- Default Generate Button hidden here or repurposed -->
+                <button id="generate-btn" class="btn-secondary" style="margin-top: 10px;">Generate Full Analysis
+                    Report</button>
+            </div>
+
+            <div id="insights-content" class="insights-content">
+                <p class="placeholder-text">AI Analysis results will appear here...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+</body>
+
+</html>
